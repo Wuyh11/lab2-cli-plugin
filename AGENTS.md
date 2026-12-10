@@ -102,7 +102,7 @@ Stop and ask the user before proceeding if:
 
 ## 7. Git, Living Rules & AI Audit Log
 
-- Branches: `feat/<module>`, `refactor/<scope>`, `fix/<issue>`, `docs/<topic>`. Commits: `<type>(<scope>): <subject>`.
+- Always work on a separate branch (NEVER commit directly to `main`). Commits: `<type>(<scope>): <subject>`.
 - **NEVER** mix kernel changes and new plugin additions in the same commit; **NEVER** `git push --force`.
 - **Self-healing**: When a human corrects an AI mistake caused by missing rules, update this `AGENTS.md` in the same PR.
 - **Course AI Log**: Append human-caught AI mistakes to `doc/ai-log.md`:

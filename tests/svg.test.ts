@@ -3,12 +3,13 @@ import assert from 'node:assert/strict';
 import { mkdtemp, readFile, writeFile, chmod, readdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { SvgCodec } from '../src/infrastructure/SvgCodec.js';
-import { LocalDocumentStore } from '../src/infrastructure/LocalDocumentStore.js';
-import { ShapeFactory } from '../src/domain/ShapeFactory.js';
-import { SvgDocument } from '../src/domain/SvgDocument.js';
+import { DefaultAssembly } from '../src/assembly/DefaultAssembly.js';
+import { SvgDocument } from '../src/kernel/domain/SvgDocument.js';
+import { LocalDocumentStore } from '../src/kernel/infrastructure/LocalDocumentStore.js';
+import { SvgCodec } from '../src/kernel/infrastructure/SvgCodec.js';
 
-const codec = new SvgCodec();
+const shapes = new DefaultAssembly().registries.shapes;
+const codec = new SvgCodec(shapes);
 
 test('external SVG from assignment loads all seven elements with a warning', () => {
   const result = codec.decode(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
@@ -29,9 +30,8 @@ test('auto ids reserve later explicit ids, work per tag and include unnamed grou
 
 test('roundtrip preserves order, geometry, all styles, Unicode and XML special characters', () => {
   const doc = new SvgDocument(350.5, 200);
-  const factory = new ShapeFactory();
-  doc.add(factory.create('g', 'group', []));
-  const text = factory.create('text', 'text', ['1', '2', '你好 <&> "quote"\nline\tend\r']);
+  doc.add(shapes.create('g', 'group', []));
+  const text = shapes.create('text', 'text', ['1', '2', '你好 <&> "quote"\nline\tend\r']);
   text.set('fill', 'url("#a&b")');
   doc.add(text, 'group');
   const first = codec.encode(doc);
@@ -94,10 +94,10 @@ test('width/height px and missing dimensions with viewBox are supported', () => 
 test('real file roundtrip and failed writes preserve existing contents, clean temp files', async () => {
   const directory = await mkdtemp(join(tmpdir(), 'lab1-svg-test-'));
   const path = join(directory, 'a b.svg');
-  const store = new LocalDocumentStore();
+  const store = new LocalDocumentStore(shapes);
   try {
     const doc = new SvgDocument(400, 300);
-    doc.add(new ShapeFactory().create('rect', 'r', ['1', '2', '3', '4', '#abc']));
+    doc.add(shapes.create('rect', 'r', ['1', '2', '3', '4', '#abc']));
     await store.write(path, doc);
     assert.equal(codec.encode((await store.read(path)).document), codec.encode(doc));
     await writeFile(path, 'protected'); await chmod(path, 0o444);

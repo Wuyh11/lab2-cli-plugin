@@ -4,7 +4,8 @@ import { spawn } from 'node:child_process';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { SvgCodec } from '../src/infrastructure/SvgCodec.js';
+import { DefaultAssembly } from '../src/assembly/DefaultAssembly.js';
+import { SvgCodec } from '../src/kernel/infrastructure/SvgCodec.js';
 
 test('real CLI awaits piped IO, reads generated SVG, recovers from errors and ends on EOF', async () => {
   const directory = await mkdtemp(join(tmpdir(), 'svg-cli-'));
@@ -25,7 +26,7 @@ test('real CLI awaits piped IO, reads generated SVG, recovers from errors and en
     assert.match(stdout, /error: unknown command: bogus/);
     assert.match(stdout, /text#t  parent=g#flow/);
     assert.match(stdout, /svg \(400x200\)/);
-    const doc = new SvgCodec().decode(await readFile(path, 'utf8')).document;
+    const doc = new SvgCodec(new DefaultAssembly().registries.shapes).decode(await readFile(path, 'utf8')).document;
     assert.equal(doc.find('r').getAttribute('x'), '40');
     assert.equal(doc.find('t').textContent, '开始 <&>');
   } finally { await rm(directory, { recursive: true, force: true }); }

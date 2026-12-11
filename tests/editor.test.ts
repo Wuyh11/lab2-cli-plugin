@@ -1,13 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Editor } from '../src/application/Editor.js';
-import { CommandDispatcher } from '../src/cli/CommandDispatcher.js';
+import { DefaultAssembly } from '../src/assembly/DefaultAssembly.js';
+import { Editor } from '../src/kernel/application/Editor.js';
+import { CommandDispatcher } from '../src/kernel/cli/CommandDispatcher.js';
 import { MemoryDocumentStore } from './MemoryDocumentStore.js';
 
 class Harness {
-  readonly store = new MemoryDocumentStore();
-  readonly editor = new Editor(this.store);
-  readonly cli = new CommandDispatcher(this.editor);
+  private readonly assembly = new DefaultAssembly();
+  readonly store = new MemoryDocumentStore(this.assembly.registries.shapes);
+  readonly editor = new Editor(this.store, this.assembly.registries);
+  readonly cli = new CommandDispatcher(this.editor, this.assembly.registries.commands);
   async run(...lines: string[]): Promise<string> {
     let result = '';
     for (const line of lines) result = (await this.cli.dispatch(line)) ?? '';

@@ -109,3 +109,18 @@ test('CLI prints loader errors and continues accepting commands', async () => fi
   assert.equal(run.status, 0);
   assert.equal(run.stdout, 'error: plugin not found: ./missing/index.js\nerror: unknown command: help\n');
 }));
+
+test('relative directory module resolves package main and nearest manifest cleanly', async () => fixture(async root => {
+  const directory = join(root, 'dir-plugin');
+  await mkdir(directory);
+  await writeFile(join(directory, 'package.json'), JSON.stringify({
+    name: 'dir-plugin',
+    type: 'module',
+    main: './entry.js',
+    contributes: { commands: ['hello'] },
+  }));
+  await writeFile(join(directory, 'entry.js'), `export default { name: 'dir-plugin', activate(ctx) { ${command('hello')} } };`);
+  const assembly = await createConfiguredAssembly(await config(root, [{ module: './dir-plugin' }]));
+  assert.deepEqual(assembly.errors, []);
+  assert.equal(await assembly.dispatcher.dispatch('hello'), 'hello');
+}));

@@ -47,6 +47,30 @@ async function nearestManifest(entryPath: string): Promise<{ name: string; contr
   }
 }
 
+async function resolveDirectoryEntry(directory: string): Promise<string> {
+  const manifestPath = join(directory, 'package.json');
+  try {
+    const raw: unknown = JSON.parse(await readFile(manifestPath, 'utf8'));
+    if (isRecord(raw) && typeof raw.main === 'string' && raw.main.length > 0) {
+      const target = resolve(directory, raw.main);
+      await stat(target);
+      return target;
+    }
+  } catch {
+    // Fall back to default index entry below.
+  }
+  for (const fallback of ['index.js', 'index.ts']) {
+    const candidate = join(directory, fallback);
+    try {
+      await stat(candidate);
+      return candidate;
+    } catch {
+      // Try next default entry filename.
+    }
+  }
+  throw new Error('directory entry not found');
+}
+
 export class ConfigLoader {
   constructor(private readonly pipeline: PluginPipeline) {}
 
@@ -68,10 +92,15 @@ export class ConfigLoader {
       const moduleName = entry.module;
       let url: string;
       try {
-        url = moduleName.startsWith('.') || isAbsolute(moduleName)
-          ? pathToFileURL(resolve(dirname(configPath), moduleName)).href
-          : import.meta.resolve(moduleName);
-        await stat(fileURLToPath(url));
+        if (moduleName.startsWith('.') || isAbsolute(moduleName)) {
+          const resolvedPath = resolve(dirname(configPath), moduleName);
+          const info = await stat(resolvedPath);
+          const entryPath = info.isDirectory() ? await resolveDirectoryEntry(resolvedPath) : resolvedPath;
+          url = pathToFileURL(entryPath).href;
+        } else {
+          url = import.meta.resolve(moduleName);
+          await stat(fileURLToPath(url));
+        }
       } catch {
         errors.push(`error: plugin not found: ${moduleName}`);
         continue;

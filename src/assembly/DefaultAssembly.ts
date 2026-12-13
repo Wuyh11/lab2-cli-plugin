@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import builtinCommandsPlugin from '../../plugins/builtin-commands/index.js';
 import builtinShapesPlugin from '../../plugins/builtin-shapes/index.js';
 import { Editor } from '../kernel/application/Editor.js';
@@ -12,8 +12,14 @@ import type { DocumentStore } from '../kernel/ports/DocumentStore.js';
 import { KernelRegistries } from '../kernel/registries/KernelRegistries.js';
 import { PluginPipeline } from './PluginPipeline.js';
 
-function builtinManifest(path: URL): { name: string; contributes?: PluginContributes } {
-  return JSON.parse(readFileSync(path, 'utf8')) as { name: string; contributes?: PluginContributes };
+function builtinManifest(pluginDir: string): { name: string; contributes?: PluginContributes } {
+  const candidates = [
+    new URL(`../../plugins/${pluginDir}/package.json`, import.meta.url),
+    new URL(`../../../plugins/${pluginDir}/package.json`, import.meta.url),
+  ];
+  const manifestUrl = candidates.find(candidate => existsSync(candidate));
+  if (!manifestUrl) throw new Error(`builtin plugin manifest not found: ${pluginDir}`);
+  return JSON.parse(readFileSync(manifestUrl, 'utf8')) as { name: string; contributes?: PluginContributes };
 }
 
 export interface AssemblyOptions {
@@ -36,8 +42,8 @@ export class DefaultAssembly {
     this.registries = registries;
     this.pipeline = new PluginPipeline(this.registries);
     if (options.includeBuiltins ?? true) {
-      const shapes = builtinManifest(new URL('../../plugins/builtin-shapes/package.json', import.meta.url));
-      const commands = builtinManifest(new URL('../../plugins/builtin-commands/package.json', import.meta.url));
+      const shapes = builtinManifest('builtin-shapes');
+      const commands = builtinManifest('builtin-commands');
       const shapeError = this.pipeline.loadSync(builtinShapesPlugin, { name: shapes.name, ...shapes.contributes });
       const commandError = this.pipeline.loadSync(builtinCommandsPlugin, { name: commands.name, ...commands.contributes });
       if (shapeError) this.errors.push(shapeError);

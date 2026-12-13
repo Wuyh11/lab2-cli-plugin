@@ -1,7 +1,15 @@
 import { DefaultAssembly } from './assembly/DefaultAssembly.js';
+import { createConfiguredAssembly } from './assembly/ConfiguredAssembly.js';
 import { Repl } from './kernel/cli/Repl.js';
 
-const assembly = new DefaultAssembly();
+const configIndex = process.argv.indexOf('--config');
+const assembly = configIndex < 0
+  ? new DefaultAssembly()
+  : process.argv[configIndex + 1]
+    ? await createConfiguredAssembly(process.argv[configIndex + 1]!)
+    : new DefaultAssembly();
+if (configIndex >= 0 && !process.argv[configIndex + 1]) assembly.errors.unshift('error: invalid plugin config');
+for (const error of assembly.errors) process.stdout.write(`${error}\n`);
 await new Repl(
   assembly.dispatcher,
   process.stdin,

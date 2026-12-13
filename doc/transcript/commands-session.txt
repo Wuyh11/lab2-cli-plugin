@@ -1,0 +1,12 @@
+dir
+init
+stats
+create g group
+create rect r 0 0 12 8 in group
+create circle c 2 2 1
+stats
+undo
+dir
+stats
+redo
+stats

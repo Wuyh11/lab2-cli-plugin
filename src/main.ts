@@ -4,7 +4,10 @@ import { Repl } from './kernel/cli/Repl.js';
 
 const configIndex = process.argv.indexOf('--config');
 const assembly = configIndex < 0
-  ? new DefaultAssembly()
+  ? new DefaultAssembly({ plugins: [
+      (await import('../plugins/command-stats/index.js')).default,
+      (await import('../plugins/command-dir/index.js')).default,
+    ] })
   : process.argv[configIndex + 1]
     ? await createConfiguredAssembly(process.argv[configIndex + 1]!)
     : new DefaultAssembly();

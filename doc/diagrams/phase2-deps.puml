@@ -1,0 +1,48 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 14
+skinparam ArrowColor #405B78
+skinparam ArrowFontColor #334E68
+skinparam rectangle {
+  BorderColor #446B92
+  BackgroundColor #EEF6FF
+  FontColor #132F49
+  RoundCorner 12
+}
+skinparam nodesep 35
+skinparam ranksep 38
+title Phase 2  /  SVG editor  ·  plugin architecture
+rectangle "src/main.ts\nCLI composition root" as main #D9EFED
+rectangle "src/assembly\nDefaultAssembly / ConfiguredAssembly\nConfigLoader / PluginPipeline" as assembly #D9EFED
+rectangle "plugins/*\nbuiltin-shapes / builtin-commands\nshape-box / command-stats / command-dir" as plugins #FFF0D8
+rectangle " " {
+  rectangle "cli / application\nCommandDispatcher / Editor\noperations / DocumentFormatter" as app
+  rectangle "infrastructure\nSvgCodec / LocalDocumentStore\nFsDirectoryAdapter" as infra
+  rectangle "registries\nKernelRegistries" as reg
+  rectangle "extension-points / ports\nShapeProvider / Command / TreeDecorator\nAttributeHandler / DocumentStore / DirectoryReader" as api #E1EFDF
+  rectangle "domain\nShape / Group / SvgDocument" as model #E1EFDF
+}
+main --> assembly
+main --> plugins : A
+assembly --> plugins : built-ins / B
+assembly --> app
+assembly --> infra
+assembly --> reg
+app --> reg
+infra --> reg
+reg --> api
+app --> api
+infra ..> api : implements ports
+plugins ..> api : implements / uses
+plugins --> model
+api --> model
+app --> model
+infra --> model
+legend bottom
+  Blue frame = src/kernel. Arrows point to dependencies.
+  B resolves modules at runtime. Built-in commands also use application/InputNumber.
+endlegend
+@enduml

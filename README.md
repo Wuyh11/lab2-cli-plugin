@@ -3,6 +3,24 @@
 仓库地址：https://github.com/Wuyh11/lab2-cli-plugin  
 基线标签：`final`（Phase 1 冻结基线，**严禁删除/移动**） → 目标标签：`p2`
 
+## 运行与验收入口
+
+[架构说明、四个扩展点与验证记录](doc/README.md) · [插件配置](plugins.config.json) · [决策记录](doc/adr/) · [AI 协作记录](doc/ai-log.md)
+
+在仓库根目录用 Node.js ≥ 20.6 执行。可分别启动两种方式，输入 `help` 查看实际已注册的命令，按 Ctrl+D 结束。
+
+```sh
+npm ci
+npm run check
+npm run build
+npm run cli
+npm run cli -- --config plugins.config.json
+```
+
+当前配置包含内置图形、内置命令、`stats`、`dir` 和 `box`。下文任务卡记录设计目标，已经落地的接口签名和插件范围以[实现清单](doc/README.md#扩展点清单)为准。
+
+---
+
 > **团队协作说明（非常重要）**：本仓库是 Lab2 验收最严格的工程核心，6 人均使用 AI Agent 开发。为防止 6 个 Agent 互相踩文件或破坏 `git diff` 零改动验收，**请严格遵守下方的“合并顺序 + 共享接口契约 + 每人文件边界 + 审计命令”**，并在开工前让 Agent 完整阅读 [AGENTS.md](./AGENTS.md)。
 
 ---
@@ -116,7 +134,7 @@
      - 验证单次 `undo` / `redo` 原子恢复；模拟处理器修改一半抛错，验证文档与 undo/redo 历史完全回滚且不走默认处理。
   4. 复现 `phase_cli_1.md` §6.1 的 `box` 会话并保存纯命令输入文件到 `doc/transcript/box-session.txt`。
   5. 撰写两篇 ADR：`001-attribute-handler-contract.md`（多处理器冲突策略 + 原子事务契约）、`002-box-downgrade-policy.md`（id 派生、残缺读回与子部件保护策略）。
-- **验收标准**：`npm run check` 全绿；`git diff HEAD~1 HEAD -- src/kernel plugins ':(exclude)plugins/shape-box'` 输出为空！
+- **验收标准**：`npm run check` 全绿；`git diff HEAD`1 HEAD -- src/kernel plugins ':(exclude)plugins/shape-box'` 输出为空！
 - **给 Agent 的启动指令**：
   > 请先阅读 `AGENTS.md`、`README.md` 与 `phase_cli_1.md` §4.4 / §6.1，基于最新 `main` 新建独立分支完成成员 3 的任务：实现 `plugins/shape-box/`（含 `ShapeProvider` 与 `AttributeHandler`）、独立单测（含原子 undo/redo、抛错回滚、多处理器冲突、降级与残缺读回）及两篇 ADR。绝对不要修改 `src/kernel` 或既有插件！
 

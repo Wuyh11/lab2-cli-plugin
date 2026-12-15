@@ -1,0 +1,36 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 14
+skinparam ArrowColor #405B78
+skinparam ArrowFontColor #334E68
+skinparam rectangle {
+  BorderColor #446B92
+  BackgroundColor #EEF6FF
+  FontColor #132F49
+  RoundCorner 12
+}
+skinparam nodesep 35
+skinparam ranksep 38
+title Phase 1  /  SVG editor  ·  final
+rectangle "src/main.ts\ncomposition root" as main #D9EFED
+rectangle "cli\nRepl / CommandDispatcher" as cli
+rectangle "application\nEditor / CommandHistory\ncommands / DocumentFormatter" as app
+rectangle "application/ports\nDocumentStore" as port #FFF0D8
+rectangle "infrastructure\nLocalDocumentStore / SvgCodec\nSvgTransform" as infra
+rectangle "domain\nSvgDocument / ShapeFactory\nGroup / concrete shapes" as model #E1EFDF
+main --> cli
+main --> app
+main --> infra
+cli --> app
+app --> port
+infra ..> port : implements
+app --> model
+infra --> model
+port --> model
+legend bottom
+  Solid arrow = depends on   /   Dashed arrow = implements
+endlegend
+@enduml

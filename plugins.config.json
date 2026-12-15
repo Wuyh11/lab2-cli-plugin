@@ -3,6 +3,7 @@
     { "module": "./plugins/builtin-shapes/index.ts" },
     { "module": "./plugins/builtin-commands/index.ts" },
     { "module": "./plugins/command-stats/index.ts" },
-    { "module": "./plugins/command-dir/index.ts" }
+    { "module": "./plugins/command-dir/index.ts" },
+    { "module": "./plugins/shape-box/index.ts" }
   ]
 }

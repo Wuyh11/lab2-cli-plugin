@@ -7,6 +7,7 @@ const assembly = configIndex < 0
   ? new DefaultAssembly({ plugins: [
       (await import('../plugins/command-stats/index.js')).default,
       (await import('../plugins/command-dir/index.js')).default,
+      (await import('../plugins/shape-box/index.js')).default,
     ] })
   : process.argv[configIndex + 1]
     ? await createConfiguredAssembly(process.argv[configIndex + 1]!)

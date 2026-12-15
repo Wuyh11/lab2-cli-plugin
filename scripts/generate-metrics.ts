@@ -11,13 +11,15 @@ function git(...args: string[]): string {
 
 function layer(path: string): Layer | undefined {
   if (path.startsWith('src/kernel/')) return 'kernel';
+  if (path.startsWith('src/domain/') || path.startsWith('src/application/') ||
+      path.startsWith('src/infrastructure/') || path.startsWith('src/cli/')) return 'kernel';
   if (path.startsWith('src/assembly/') || path === 'src/main.ts') return 'assembly';
   if (path.startsWith('plugins/')) return 'plugins';
   return undefined;
 }
 
 function responsibility(path: string): string {
-  if (path.startsWith('src/kernel/')) return 'Domain, application, ports and extension contracts';
+  if (layer(path) === 'kernel') return 'Domain, application, ports and extension contracts';
   if (path.startsWith('src/assembly/') || path === 'src/main.ts') return 'Composition and startup';
   return `Plugin ${path.split('/')[1]}`;
 }
@@ -77,6 +79,8 @@ const markdown = [
   ...layers.map(item => `| ${item.name} | ${item.finalLoc} | ${item.targetLoc} |`), '',
   '## Target file inventory and responsibility', '', '| File | Layer | Responsibility | LOC | Complexity |', '|---|---|---|---:|---:|',
   ...target.map(file => `| ${file.path} | ${file.layer} | ${file.responsibility} | ${file.loc} | ${file.complexity} |`), '',
+  '## Final file inventory and responsibility', '', '| File | Layer | Responsibility | LOC | Complexity |', '|---|---|---|---:|---:|',
+  ...base.map(file => `| ${file.path} | ${file.layer} | ${file.responsibility} | ${file.loc} | ${file.complexity} |`), '',
   '## Complexity delta by file', '', '| File | final | target | Δ |', '|---|---:|---:|---:|',
   ...deltas.map(file => `| ${file.path} | ${file.before} | ${file.after} | ${file.delta} |`),
   `| **Total** | | | **${report.totalComplexityDelta}** |`, '',

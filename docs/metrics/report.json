@@ -1,0 +1,1352 @@
+{
+  "definitions": {
+    "loc": "Nonblank physical lines in tracked source files",
+    "complexity": "One per function-like body plus each branch, loop, catch, case and &&, ||, ?? expression"
+  },
+  "baseRef": "final",
+  "targetRef": "HEAD",
+  "base": [
+    {
+      "path": "src/application/CommandHistory.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 30,
+      "complexity": 8
+    },
+    {
+      "path": "src/application/DocumentFormatter.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 31,
+      "complexity": 19
+    },
+    {
+      "path": "src/application/Editor.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 47,
+      "complexity": 19
+    },
+    {
+      "path": "src/application/HistoryEntry.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 10,
+      "complexity": 5
+    },
+    {
+      "path": "src/application/InputNumber.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 4,
+      "complexity": 1
+    },
+    {
+      "path": "src/application/commands/AddToCommand.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 8,
+      "complexity": 2
+    },
+    {
+      "path": "src/application/commands/BackCommand.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 6,
+      "complexity": 2
+    },
+    {
+      "path": "src/application/commands/Command.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 4,
+      "complexity": 0
+    },
+    {
+      "path": "src/application/commands/CreateCommand.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 12,
+      "complexity": 3
+    },
+    {
+      "path": "src/application/commands/DeleteCommand.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 8,
+      "complexity": 2
+    },
+    {
+      "path": "src/application/commands/FrontCommand.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 6,
+      "complexity": 2
+    },
+    {
+      "path": "src/application/commands/GroupCommand.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 8,
+      "complexity": 2
+    },
+    {
+      "path": "src/application/commands/MoveCommand.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 9,
+      "complexity": 2
+    },
+    {
+      "path": "src/application/commands/ScaleCommand.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 8,
+      "complexity": 2
+    },
+    {
+      "path": "src/application/commands/SetCommand.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 9,
+      "complexity": 2
+    },
+    {
+      "path": "src/application/commands/UngroupCommand.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 6,
+      "complexity": 2
+    },
+    {
+      "path": "src/application/ports/DocumentStore.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 5,
+      "complexity": 0
+    },
+    {
+      "path": "src/cli/Arguments.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 23,
+      "complexity": 15
+    },
+    {
+      "path": "src/cli/CommandDispatcher.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 76,
+      "complexity": 32
+    },
+    {
+      "path": "src/cli/Repl.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 18,
+      "complexity": 6
+    },
+    {
+      "path": "src/cli/Tokenizer.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 30,
+      "complexity": 17
+    },
+    {
+      "path": "src/domain/Circle.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 9,
+      "complexity": 6
+    },
+    {
+      "path": "src/domain/Ellipse.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 9,
+      "complexity": 6
+    },
+    {
+      "path": "src/domain/Group.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 36,
+      "complexity": 26
+    },
+    {
+      "path": "src/domain/Line.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 9,
+      "complexity": 6
+    },
+    {
+      "path": "src/domain/Rect.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 9,
+      "complexity": 6
+    },
+    {
+      "path": "src/domain/Shape.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 70,
+      "complexity": 35
+    },
+    {
+      "path": "src/domain/ShapeFactory.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 35,
+      "complexity": 17
+    },
+    {
+      "path": "src/domain/SvgDocument.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 89,
+      "complexity": 59
+    },
+    {
+      "path": "src/domain/Text.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 20,
+      "complexity": 10
+    },
+    {
+      "path": "src/infrastructure/LocalDocumentStore.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 31,
+      "complexity": 11
+    },
+    {
+      "path": "src/infrastructure/SvgCodec.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 113,
+      "complexity": 69
+    },
+    {
+      "path": "src/infrastructure/SvgTransform.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 44,
+      "complexity": 24
+    },
+    {
+      "path": "src/main.ts",
+      "layer": "assembly",
+      "responsibility": "Composition and startup",
+      "loc": 7,
+      "complexity": 1
+    }
+  ],
+  "target": [
+    {
+      "path": "plugins/builtin-commands/BuiltinCommandsPlugin.ts",
+      "layer": "plugins",
+      "responsibility": "Plugin builtin-commands",
+      "loc": 89,
+      "complexity": 25
+    },
+    {
+      "path": "plugins/builtin-commands/SimpleCommand.ts",
+      "layer": "plugins",
+      "responsibility": "Plugin builtin-commands",
+      "loc": 20,
+      "complexity": 2
+    },
+    {
+      "path": "plugins/builtin-commands/index.ts",
+      "layer": "plugins",
+      "responsibility": "Plugin builtin-commands",
+      "loc": 5,
+      "complexity": 0
+    },
+    {
+      "path": "plugins/builtin-shapes/BuiltinShapesPlugin.ts",
+      "layer": "plugins",
+      "responsibility": "Plugin builtin-shapes",
+      "loc": 21,
+      "complexity": 7
+    },
+    {
+      "path": "plugins/builtin-shapes/Circle.ts",
+      "layer": "plugins",
+      "responsibility": "Plugin builtin-shapes",
+      "loc": 9,
+      "complexity": 6
+    },
+    {
+      "path": "plugins/builtin-shapes/Ellipse.ts",
+      "layer": "plugins",
+      "responsibility": "Plugin builtin-shapes",
+      "loc": 9,
+      "complexity": 6
+    },
+    {
+      "path": "plugins/builtin-shapes/Line.ts",
+      "layer": "plugins",
+      "responsibility": "Plugin builtin-shapes",
+      "loc": 9,
+      "complexity": 6
+    },
+    {
+      "path": "plugins/builtin-shapes/Rect.ts",
+      "layer": "plugins",
+      "responsibility": "Plugin builtin-shapes",
+      "loc": 9,
+      "complexity": 6
+    },
+    {
+      "path": "plugins/builtin-shapes/StandardShapeProvider.ts",
+      "layer": "plugins",
+      "responsibility": "Plugin builtin-shapes",
+      "loc": 29,
+      "complexity": 11
+    },
+    {
+      "path": "plugins/builtin-shapes/Text.ts",
+      "layer": "plugins",
+      "responsibility": "Plugin builtin-shapes",
+      "loc": 20,
+      "complexity": 10
+    },
+    {
+      "path": "plugins/builtin-shapes/index.ts",
+      "layer": "plugins",
+      "responsibility": "Plugin builtin-shapes",
+      "loc": 9,
+      "complexity": 0
+    },
+    {
+      "path": "plugins/command-dir/index.ts",
+      "layer": "plugins",
+      "responsibility": "Plugin command-dir",
+      "loc": 33,
+      "complexity": 11
+    },
+    {
+      "path": "plugins/command-stats/index.ts",
+      "layer": "plugins",
+      "responsibility": "Plugin command-stats",
+      "loc": 28,
+      "complexity": 6
+    },
+    {
+      "path": "plugins/shape-box/BoxAttributeHandler.ts",
+      "layer": "plugins",
+      "responsibility": "Plugin shape-box",
+      "loc": 20,
+      "complexity": 10
+    },
+    {
+      "path": "plugins/shape-box/BoxPart.ts",
+      "layer": "plugins",
+      "responsibility": "Plugin shape-box",
+      "loc": 30,
+      "complexity": 12
+    },
+    {
+      "path": "plugins/shape-box/BoxShape.ts",
+      "layer": "plugins",
+      "responsibility": "Plugin shape-box",
+      "loc": 38,
+      "complexity": 20
+    },
+    {
+      "path": "plugins/shape-box/BoxShapeProvider.ts",
+      "layer": "plugins",
+      "responsibility": "Plugin shape-box",
+      "loc": 42,
+      "complexity": 9
+    },
+    {
+      "path": "plugins/shape-box/index.ts",
+      "layer": "plugins",
+      "responsibility": "Plugin shape-box",
+      "loc": 14,
+      "complexity": 1
+    },
+    {
+      "path": "plugins/tree-box-label/BoxTypeLabelDecorator.ts",
+      "layer": "plugins",
+      "responsibility": "Plugin tree-box-label",
+      "loc": 8,
+      "complexity": 3
+    },
+    {
+      "path": "plugins/tree-box-label/index.ts",
+      "layer": "plugins",
+      "responsibility": "Plugin tree-box-label",
+      "loc": 8,
+      "complexity": 1
+    },
+    {
+      "path": "plugins/tree-modified-star/ModifiedStarDecorator.ts",
+      "layer": "plugins",
+      "responsibility": "Plugin tree-modified-star",
+      "loc": 26,
+      "complexity": 13
+    },
+    {
+      "path": "plugins/tree-modified-star/index.ts",
+      "layer": "plugins",
+      "responsibility": "Plugin tree-modified-star",
+      "loc": 8,
+      "complexity": 1
+    },
+    {
+      "path": "src/assembly/ConfiguredAssembly.ts",
+      "layer": "assembly",
+      "responsibility": "Composition and startup",
+      "loc": 14,
+      "complexity": 2
+    },
+    {
+      "path": "src/assembly/DefaultAssembly.ts",
+      "layer": "assembly",
+      "responsibility": "Composition and startup",
+      "loc": 59,
+      "complexity": 13
+    },
+    {
+      "path": "src/assembly/PluginPipeline.ts",
+      "layer": "assembly",
+      "responsibility": "Composition and startup",
+      "loc": 106,
+      "complexity": 53
+    },
+    {
+      "path": "src/assembly/loader/ConfigLoader.ts",
+      "layer": "assembly",
+      "responsibility": "Composition and startup",
+      "loc": 128,
+      "complexity": 57
+    },
+    {
+      "path": "src/kernel/application/CommandHistory.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 38,
+      "complexity": 8
+    },
+    {
+      "path": "src/kernel/application/DocumentFormatter.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 45,
+      "complexity": 23
+    },
+    {
+      "path": "src/kernel/application/Editor.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 118,
+      "complexity": 31
+    },
+    {
+      "path": "src/kernel/application/HistoryEntry.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 14,
+      "complexity": 5
+    },
+    {
+      "path": "src/kernel/application/InputNumber.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 4,
+      "complexity": 1
+    },
+    {
+      "path": "src/kernel/application/operations/AddToOperation.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 9,
+      "complexity": 2
+    },
+    {
+      "path": "src/kernel/application/operations/BackOperation.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 9,
+      "complexity": 2
+    },
+    {
+      "path": "src/kernel/application/operations/CreateOperation.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 17,
+      "complexity": 2
+    },
+    {
+      "path": "src/kernel/application/operations/DeleteOperation.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 10,
+      "complexity": 2
+    },
+    {
+      "path": "src/kernel/application/operations/EditOperation.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 4,
+      "complexity": 0
+    },
+    {
+      "path": "src/kernel/application/operations/FrontOperation.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 9,
+      "complexity": 2
+    },
+    {
+      "path": "src/kernel/application/operations/GroupOperation.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 9,
+      "complexity": 2
+    },
+    {
+      "path": "src/kernel/application/operations/MoveOperation.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 10,
+      "complexity": 2
+    },
+    {
+      "path": "src/kernel/application/operations/ScaleOperation.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 10,
+      "complexity": 2
+    },
+    {
+      "path": "src/kernel/application/operations/SetOperation.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 26,
+      "complexity": 7
+    },
+    {
+      "path": "src/kernel/application/operations/UngroupOperation.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 9,
+      "complexity": 2
+    },
+    {
+      "path": "src/kernel/cli/Arguments.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 24,
+      "complexity": 15
+    },
+    {
+      "path": "src/kernel/cli/CommandDispatcher.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 41,
+      "complexity": 9
+    },
+    {
+      "path": "src/kernel/cli/Repl.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 24,
+      "complexity": 6
+    },
+    {
+      "path": "src/kernel/cli/Tokenizer.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 33,
+      "complexity": 17
+    },
+    {
+      "path": "src/kernel/domain/Group.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 41,
+      "complexity": 29
+    },
+    {
+      "path": "src/kernel/domain/Shape.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 74,
+      "complexity": 37
+    },
+    {
+      "path": "src/kernel/domain/SvgDocument.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 95,
+      "complexity": 60
+    },
+    {
+      "path": "src/kernel/extension-points/AttributeHandler.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 17,
+      "complexity": 0
+    },
+    {
+      "path": "src/kernel/extension-points/Command.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 43,
+      "complexity": 0
+    },
+    {
+      "path": "src/kernel/extension-points/PluginContext.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 10,
+      "complexity": 0
+    },
+    {
+      "path": "src/kernel/extension-points/PluginModule.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 12,
+      "complexity": 0
+    },
+    {
+      "path": "src/kernel/extension-points/ShapeProvider.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 28,
+      "complexity": 0
+    },
+    {
+      "path": "src/kernel/extension-points/TreeDecorator.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 21,
+      "complexity": 0
+    },
+    {
+      "path": "src/kernel/infrastructure/FsDirectoryAdapter.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 14,
+      "complexity": 5
+    },
+    {
+      "path": "src/kernel/infrastructure/LocalDocumentStore.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 34,
+      "complexity": 12
+    },
+    {
+      "path": "src/kernel/infrastructure/SvgCodec.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 179,
+      "complexity": 86
+    },
+    {
+      "path": "src/kernel/infrastructure/SvgTransform.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 47,
+      "complexity": 24
+    },
+    {
+      "path": "src/kernel/ports/DirectoryReader.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 9,
+      "complexity": 0
+    },
+    {
+      "path": "src/kernel/ports/DocumentStore.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 5,
+      "complexity": 0
+    },
+    {
+      "path": "src/kernel/registries/AttributeHandlerRegistry.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 48,
+      "complexity": 25
+    },
+    {
+      "path": "src/kernel/registries/CommandRegistry.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 24,
+      "complexity": 7
+    },
+    {
+      "path": "src/kernel/registries/DuplicateRegistrationError.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 10,
+      "complexity": 1
+    },
+    {
+      "path": "src/kernel/registries/KernelRegistries.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 26,
+      "complexity": 6
+    },
+    {
+      "path": "src/kernel/registries/ShapeRegistry.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 52,
+      "complexity": 22
+    },
+    {
+      "path": "src/kernel/registries/TreeDecoratorRegistry.ts",
+      "layer": "kernel",
+      "responsibility": "Domain, application, ports and extension contracts",
+      "loc": 45,
+      "complexity": 14
+    },
+    {
+      "path": "src/main.ts",
+      "layer": "assembly",
+      "responsibility": "Composition and startup",
+      "loc": 21,
+      "complexity": 6
+    }
+  ],
+  "layers": [
+    {
+      "name": "kernel",
+      "finalLoc": 832,
+      "targetLoc": 1297
+    },
+    {
+      "name": "assembly",
+      "finalLoc": 7,
+      "targetLoc": 328
+    },
+    {
+      "name": "plugins",
+      "finalLoc": 0,
+      "targetLoc": 484
+    }
+  ],
+  "deltas": [
+    {
+      "path": "plugins/builtin-commands/BuiltinCommandsPlugin.ts",
+      "before": 0,
+      "after": 25,
+      "delta": 25
+    },
+    {
+      "path": "plugins/builtin-commands/SimpleCommand.ts",
+      "before": 0,
+      "after": 2,
+      "delta": 2
+    },
+    {
+      "path": "plugins/builtin-commands/index.ts",
+      "before": 0,
+      "after": 0,
+      "delta": 0
+    },
+    {
+      "path": "plugins/builtin-shapes/BuiltinShapesPlugin.ts",
+      "before": 0,
+      "after": 7,
+      "delta": 7
+    },
+    {
+      "path": "plugins/builtin-shapes/Circle.ts",
+      "before": 0,
+      "after": 6,
+      "delta": 6
+    },
+    {
+      "path": "plugins/builtin-shapes/Ellipse.ts",
+      "before": 0,
+      "after": 6,
+      "delta": 6
+    },
+    {
+      "path": "plugins/builtin-shapes/Line.ts",
+      "before": 0,
+      "after": 6,
+      "delta": 6
+    },
+    {
+      "path": "plugins/builtin-shapes/Rect.ts",
+      "before": 0,
+      "after": 6,
+      "delta": 6
+    },
+    {
+      "path": "plugins/builtin-shapes/StandardShapeProvider.ts",
+      "before": 0,
+      "after": 11,
+      "delta": 11
+    },
+    {
+      "path": "plugins/builtin-shapes/Text.ts",
+      "before": 0,
+      "after": 10,
+      "delta": 10
+    },
+    {
+      "path": "plugins/builtin-shapes/index.ts",
+      "before": 0,
+      "after": 0,
+      "delta": 0
+    },
+    {
+      "path": "plugins/command-dir/index.ts",
+      "before": 0,
+      "after": 11,
+      "delta": 11
+    },
+    {
+      "path": "plugins/command-stats/index.ts",
+      "before": 0,
+      "after": 6,
+      "delta": 6
+    },
+    {
+      "path": "plugins/shape-box/BoxAttributeHandler.ts",
+      "before": 0,
+      "after": 10,
+      "delta": 10
+    },
+    {
+      "path": "plugins/shape-box/BoxPart.ts",
+      "before": 0,
+      "after": 12,
+      "delta": 12
+    },
+    {
+      "path": "plugins/shape-box/BoxShape.ts",
+      "before": 0,
+      "after": 20,
+      "delta": 20
+    },
+    {
+      "path": "plugins/shape-box/BoxShapeProvider.ts",
+      "before": 0,
+      "after": 9,
+      "delta": 9
+    },
+    {
+      "path": "plugins/shape-box/index.ts",
+      "before": 0,
+      "after": 1,
+      "delta": 1
+    },
+    {
+      "path": "plugins/tree-box-label/BoxTypeLabelDecorator.ts",
+      "before": 0,
+      "after": 3,
+      "delta": 3
+    },
+    {
+      "path": "plugins/tree-box-label/index.ts",
+      "before": 0,
+      "after": 1,
+      "delta": 1
+    },
+    {
+      "path": "plugins/tree-modified-star/ModifiedStarDecorator.ts",
+      "before": 0,
+      "after": 13,
+      "delta": 13
+    },
+    {
+      "path": "plugins/tree-modified-star/index.ts",
+      "before": 0,
+      "after": 1,
+      "delta": 1
+    },
+    {
+      "path": "src/application/CommandHistory.ts",
+      "before": 8,
+      "after": 0,
+      "delta": -8
+    },
+    {
+      "path": "src/application/DocumentFormatter.ts",
+      "before": 19,
+      "after": 0,
+      "delta": -19
+    },
+    {
+      "path": "src/application/Editor.ts",
+      "before": 19,
+      "after": 0,
+      "delta": -19
+    },
+    {
+      "path": "src/application/HistoryEntry.ts",
+      "before": 5,
+      "after": 0,
+      "delta": -5
+    },
+    {
+      "path": "src/application/InputNumber.ts",
+      "before": 1,
+      "after": 0,
+      "delta": -1
+    },
+    {
+      "path": "src/application/commands/AddToCommand.ts",
+      "before": 2,
+      "after": 0,
+      "delta": -2
+    },
+    {
+      "path": "src/application/commands/BackCommand.ts",
+      "before": 2,
+      "after": 0,
+      "delta": -2
+    },
+    {
+      "path": "src/application/commands/Command.ts",
+      "before": 0,
+      "after": 0,
+      "delta": 0
+    },
+    {
+      "path": "src/application/commands/CreateCommand.ts",
+      "before": 3,
+      "after": 0,
+      "delta": -3
+    },
+    {
+      "path": "src/application/commands/DeleteCommand.ts",
+      "before": 2,
+      "after": 0,
+      "delta": -2
+    },
+    {
+      "path": "src/application/commands/FrontCommand.ts",
+      "before": 2,
+      "after": 0,
+      "delta": -2
+    },
+    {
+      "path": "src/application/commands/GroupCommand.ts",
+      "before": 2,
+      "after": 0,
+      "delta": -2
+    },
+    {
+      "path": "src/application/commands/MoveCommand.ts",
+      "before": 2,
+      "after": 0,
+      "delta": -2
+    },
+    {
+      "path": "src/application/commands/ScaleCommand.ts",
+      "before": 2,
+      "after": 0,
+      "delta": -2
+    },
+    {
+      "path": "src/application/commands/SetCommand.ts",
+      "before": 2,
+      "after": 0,
+      "delta": -2
+    },
+    {
+      "path": "src/application/commands/UngroupCommand.ts",
+      "before": 2,
+      "after": 0,
+      "delta": -2
+    },
+    {
+      "path": "src/application/ports/DocumentStore.ts",
+      "before": 0,
+      "after": 0,
+      "delta": 0
+    },
+    {
+      "path": "src/assembly/ConfiguredAssembly.ts",
+      "before": 0,
+      "after": 2,
+      "delta": 2
+    },
+    {
+      "path": "src/assembly/DefaultAssembly.ts",
+      "before": 0,
+      "after": 13,
+      "delta": 13
+    },
+    {
+      "path": "src/assembly/PluginPipeline.ts",
+      "before": 0,
+      "after": 53,
+      "delta": 53
+    },
+    {
+      "path": "src/assembly/loader/ConfigLoader.ts",
+      "before": 0,
+      "after": 57,
+      "delta": 57
+    },
+    {
+      "path": "src/cli/Arguments.ts",
+      "before": 15,
+      "after": 0,
+      "delta": -15
+    },
+    {
+      "path": "src/cli/CommandDispatcher.ts",
+      "before": 32,
+      "after": 0,
+      "delta": -32
+    },
+    {
+      "path": "src/cli/Repl.ts",
+      "before": 6,
+      "after": 0,
+      "delta": -6
+    },
+    {
+      "path": "src/cli/Tokenizer.ts",
+      "before": 17,
+      "after": 0,
+      "delta": -17
+    },
+    {
+      "path": "src/domain/Circle.ts",
+      "before": 6,
+      "after": 0,
+      "delta": -6
+    },
+    {
+      "path": "src/domain/Ellipse.ts",
+      "before": 6,
+      "after": 0,
+      "delta": -6
+    },
+    {
+      "path": "src/domain/Group.ts",
+      "before": 26,
+      "after": 0,
+      "delta": -26
+    },
+    {
+      "path": "src/domain/Line.ts",
+      "before": 6,
+      "after": 0,
+      "delta": -6
+    },
+    {
+      "path": "src/domain/Rect.ts",
+      "before": 6,
+      "after": 0,
+      "delta": -6
+    },
+    {
+      "path": "src/domain/Shape.ts",
+      "before": 35,
+      "after": 0,
+      "delta": -35
+    },
+    {
+      "path": "src/domain/ShapeFactory.ts",
+      "before": 17,
+      "after": 0,
+      "delta": -17
+    },
+    {
+      "path": "src/domain/SvgDocument.ts",
+      "before": 59,
+      "after": 0,
+      "delta": -59
+    },
+    {
+      "path": "src/domain/Text.ts",
+      "before": 10,
+      "after": 0,
+      "delta": -10
+    },
+    {
+      "path": "src/infrastructure/LocalDocumentStore.ts",
+      "before": 11,
+      "after": 0,
+      "delta": -11
+    },
+    {
+      "path": "src/infrastructure/SvgCodec.ts",
+      "before": 69,
+      "after": 0,
+      "delta": -69
+    },
+    {
+      "path": "src/infrastructure/SvgTransform.ts",
+      "before": 24,
+      "after": 0,
+      "delta": -24
+    },
+    {
+      "path": "src/kernel/application/CommandHistory.ts",
+      "before": 0,
+      "after": 8,
+      "delta": 8
+    },
+    {
+      "path": "src/kernel/application/DocumentFormatter.ts",
+      "before": 0,
+      "after": 23,
+      "delta": 23
+    },
+    {
+      "path": "src/kernel/application/Editor.ts",
+      "before": 0,
+      "after": 31,
+      "delta": 31
+    },
+    {
+      "path": "src/kernel/application/HistoryEntry.ts",
+      "before": 0,
+      "after": 5,
+      "delta": 5
+    },
+    {
+      "path": "src/kernel/application/InputNumber.ts",
+      "before": 0,
+      "after": 1,
+      "delta": 1
+    },
+    {
+      "path": "src/kernel/application/operations/AddToOperation.ts",
+      "before": 0,
+      "after": 2,
+      "delta": 2
+    },
+    {
+      "path": "src/kernel/application/operations/BackOperation.ts",
+      "before": 0,
+      "after": 2,
+      "delta": 2
+    },
+    {
+      "path": "src/kernel/application/operations/CreateOperation.ts",
+      "before": 0,
+      "after": 2,
+      "delta": 2
+    },
+    {
+      "path": "src/kernel/application/operations/DeleteOperation.ts",
+      "before": 0,
+      "after": 2,
+      "delta": 2
+    },
+    {
+      "path": "src/kernel/application/operations/EditOperation.ts",
+      "before": 0,
+      "after": 0,
+      "delta": 0
+    },
+    {
+      "path": "src/kernel/application/operations/FrontOperation.ts",
+      "before": 0,
+      "after": 2,
+      "delta": 2
+    },
+    {
+      "path": "src/kernel/application/operations/GroupOperation.ts",
+      "before": 0,
+      "after": 2,
+      "delta": 2
+    },
+    {
+      "path": "src/kernel/application/operations/MoveOperation.ts",
+      "before": 0,
+      "after": 2,
+      "delta": 2
+    },
+    {
+      "path": "src/kernel/application/operations/ScaleOperation.ts",
+      "before": 0,
+      "after": 2,
+      "delta": 2
+    },
+    {
+      "path": "src/kernel/application/operations/SetOperation.ts",
+      "before": 0,
+      "after": 7,
+      "delta": 7
+    },
+    {
+      "path": "src/kernel/application/operations/UngroupOperation.ts",
+      "before": 0,
+      "after": 2,
+      "delta": 2
+    },
+    {
+      "path": "src/kernel/cli/Arguments.ts",
+      "before": 0,
+      "after": 15,
+      "delta": 15
+    },
+    {
+      "path": "src/kernel/cli/CommandDispatcher.ts",
+      "before": 0,
+      "after": 9,
+      "delta": 9
+    },
+    {
+      "path": "src/kernel/cli/Repl.ts",
+      "before": 0,
+      "after": 6,
+      "delta": 6
+    },
+    {
+      "path": "src/kernel/cli/Tokenizer.ts",
+      "before": 0,
+      "after": 17,
+      "delta": 17
+    },
+    {
+      "path": "src/kernel/domain/Group.ts",
+      "before": 0,
+      "after": 29,
+      "delta": 29
+    },
+    {
+      "path": "src/kernel/domain/Shape.ts",
+      "before": 0,
+      "after": 37,
+      "delta": 37
+    },
+    {
+      "path": "src/kernel/domain/SvgDocument.ts",
+      "before": 0,
+      "after": 60,
+      "delta": 60
+    },
+    {
+      "path": "src/kernel/extension-points/AttributeHandler.ts",
+      "before": 0,
+      "after": 0,
+      "delta": 0
+    },
+    {
+      "path": "src/kernel/extension-points/Command.ts",
+      "before": 0,
+      "after": 0,
+      "delta": 0
+    },
+    {
+      "path": "src/kernel/extension-points/PluginContext.ts",
+      "before": 0,
+      "after": 0,
+      "delta": 0
+    },
+    {
+      "path": "src/kernel/extension-points/PluginModule.ts",
+      "before": 0,
+      "after": 0,
+      "delta": 0
+    },
+    {
+      "path": "src/kernel/extension-points/ShapeProvider.ts",
+      "before": 0,
+      "after": 0,
+      "delta": 0
+    },
+    {
+      "path": "src/kernel/extension-points/TreeDecorator.ts",
+      "before": 0,
+      "after": 0,
+      "delta": 0
+    },
+    {
+      "path": "src/kernel/infrastructure/FsDirectoryAdapter.ts",
+      "before": 0,
+      "after": 5,
+      "delta": 5
+    },
+    {
+      "path": "src/kernel/infrastructure/LocalDocumentStore.ts",
+      "before": 0,
+      "after": 12,
+      "delta": 12
+    },
+    {
+      "path": "src/kernel/infrastructure/SvgCodec.ts",
+      "before": 0,
+      "after": 86,
+      "delta": 86
+    },
+    {
+      "path": "src/kernel/infrastructure/SvgTransform.ts",
+      "before": 0,
+      "after": 24,
+      "delta": 24
+    },
+    {
+      "path": "src/kernel/ports/DirectoryReader.ts",
+      "before": 0,
+      "after": 0,
+      "delta": 0
+    },
+    {
+      "path": "src/kernel/ports/DocumentStore.ts",
+      "before": 0,
+      "after": 0,
+      "delta": 0
+    },
+    {
+      "path": "src/kernel/registries/AttributeHandlerRegistry.ts",
+      "before": 0,
+      "after": 25,
+      "delta": 25
+    },
+    {
+      "path": "src/kernel/registries/CommandRegistry.ts",
+      "before": 0,
+      "after": 7,
+      "delta": 7
+    },
+    {
+      "path": "src/kernel/registries/DuplicateRegistrationError.ts",
+      "before": 0,
+      "after": 1,
+      "delta": 1
+    },
+    {
+      "path": "src/kernel/registries/KernelRegistries.ts",
+      "before": 0,
+      "after": 6,
+      "delta": 6
+    },
+    {
+      "path": "src/kernel/registries/ShapeRegistry.ts",
+      "before": 0,
+      "after": 22,
+      "delta": 22
+    },
+    {
+      "path": "src/kernel/registries/TreeDecoratorRegistry.ts",
+      "before": 0,
+      "after": 14,
+      "delta": 14
+    },
+    {
+      "path": "src/main.ts",
+      "before": 1,
+      "after": 6,
+      "delta": 5
+    }
+  ],
+  "totalComplexityDelta": 346
+}

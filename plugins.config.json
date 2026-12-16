@@ -4,6 +4,8 @@
     { "module": "./plugins/builtin-commands/index.ts" },
     { "module": "./plugins/command-stats/index.ts" },
     { "module": "./plugins/command-dir/index.ts" },
-    { "module": "./plugins/shape-box/index.ts" }
+    { "module": "./plugins/shape-box/index.ts" },
+    { "module": "./plugins/tree-box-label/index.ts" },
+    { "module": "./plugins/tree-modified-star/index.ts" }
   ]
 }

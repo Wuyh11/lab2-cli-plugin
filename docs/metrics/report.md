@@ -7,7 +7,7 @@ Nonblank physical lines in tracked source files. One per function-like body plus
 | Layer | final | target |
 |---|---:|---:|
 | kernel | 832 | 1297 |
-| assembly | 7 | 328 |
+| assembly | 7 | 330 |
 | plugins | 0 | 484 |
 
 ## Target file inventory and responsibility
@@ -81,7 +81,7 @@ Nonblank physical lines in tracked source files. One per function-like body plus
 | src/kernel/registries/KernelRegistries.ts | kernel | Domain, application, ports and extension contracts | 26 | 6 |
 | src/kernel/registries/ShapeRegistry.ts | kernel | Domain, application, ports and extension contracts | 52 | 22 |
 | src/kernel/registries/TreeDecoratorRegistry.ts | kernel | Domain, application, ports and extension contracts | 45 | 14 |
-| src/main.ts | assembly | Composition and startup | 21 | 6 |
+| src/main.ts | assembly | Composition and startup | 23 | 6 |
 
 ## Final file inventory and responsibility
 

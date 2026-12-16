@@ -719,7 +719,7 @@
       "path": "src/main.ts",
       "layer": "assembly",
       "responsibility": "Composition and startup",
-      "loc": 21,
+      "loc": 23,
       "complexity": 6
     }
   ],
@@ -732,7 +732,7 @@
     {
       "name": "assembly",
       "finalLoc": 7,
-      "targetLoc": 328
+      "targetLoc": 330
     },
     {
       "name": "plugins",

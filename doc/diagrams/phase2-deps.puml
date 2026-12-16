@@ -17,7 +17,7 @@ skinparam ranksep 38
 title Phase 2  /  SVG editor  ·  plugin architecture
 rectangle "src/main.ts\nCLI composition root" as main #D9EFED
 rectangle "src/assembly\nDefaultAssembly / ConfiguredAssembly\nConfigLoader / PluginPipeline" as assembly #D9EFED
-rectangle "plugins/*\nbuiltin-shapes / builtin-commands\nshape-box / command-stats / command-dir" as plugins #FFF0D8
+rectangle "plugins/*\nbuiltin-shapes / builtin-commands\nshape-box / command-stats / command-dir\ntree-box-label / tree-modified-star" as plugins #FFF0D8
 rectangle " " {
   rectangle "cli / application\nCommandDispatcher / Editor\noperations / DocumentFormatter" as app
   rectangle "infrastructure\nSvgCodec / LocalDocumentStore\nFsDirectoryAdapter" as infra

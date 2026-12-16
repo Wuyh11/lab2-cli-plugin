@@ -5,7 +5,7 @@
 
 ## 运行与验收入口
 
-[架构说明、四个扩展点与验证记录](doc/README.md) · [插件配置](plugins.config.json) · [决策记录](doc/adr/) · [AI 协作记录](doc/ai-log.md)
+[架构说明、四个扩展点与验证记录](doc/README.md) · [插件配置](plugins.config.json) · [决策记录](doc/adr/) · [度量报告](docs/metrics/report.md) · [AI 协作记录](doc/ai-log.md)
 
 在仓库根目录用 Node.js ≥ 20.6 执行。可分别启动两种方式，输入 `help` 查看实际已注册的命令，按 Ctrl+D 结束。
 
@@ -17,7 +17,7 @@ npm run cli
 npm run cli -- --config plugins.config.json
 ```
 
-当前配置包含内置图形、内置命令、`stats`、`dir` 和 `box`。下文任务卡记录设计目标，已经落地的接口签名和插件范围以[实现清单](doc/README.md#扩展点清单)为准。
+当前配置包含内置图形、内置命令、`stats`、`dir`、`box`、`tree-box-label`（`(box)`）和 `tree-modified-star`（`*`）。下文任务卡记录设计目标，已经落地的接口签名和插件范围以[实现清单](doc/README.md#扩展点清单)为准。
 
 ---
 

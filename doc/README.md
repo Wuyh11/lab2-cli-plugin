@@ -2,7 +2,7 @@
 
 [运行方式](#运行方式) · [扩展点清单](#扩展点清单) · [模块依赖](#模块依赖) · [插件装配](#插件装配) · [验收记录](#验收记录) · [关联材料](#关联材料)
 
-本文对照 `final` 与 [5b78b2e](https://github.com/Wuyh11/lab2-cli-plugin/commit/5b78b2ed2f28ee84c373eb46c57117452d799b45)。后者已包含 `box`、`stats`、`dir`。树标签插件、度量报告和最终 `p2` 验收尚未完成。[原版 Lab1 说明](https://github.com/Wuyh11/lab2-cli-plugin/blob/final/doc/README.md) 保留在冻结基线。
+本文对照冻结基线 `final` 与 Phase 2 完整版本（tag `p2`），已完整包含四类扩展点及其实现：`builtin-shapes`、`builtin-commands`、`shape-box`、`command-stats`、`command-dir`、`tree-box-label`（`(box)`）与 `tree-modified-star`（`*`），以及脚本自动生成的 [度量报告](../docs/metrics/report.md)。[原版 Lab1 说明](https://github.com/Wuyh11/lab2-cli-plugin/blob/final/doc/README.md) 保留在冻结基线。
 
 ## 运行方式
 
@@ -29,7 +29,7 @@ stats
 |---|---|---|---|---|
 | [ShapeProvider](../src/kernel/extension-points/ShapeProvider.ts) · `registerShape` | [CreateOperation.execute](../src/kernel/application/operations/CreateOperation.ts) → [ShapeRegistry.create / formatCreated](../src/kernel/registries/ShapeRegistry.ts)。[SvgCodec.decodeShape](../src/kernel/infrastructure/SvgCodec.ts) 经 `resolveForDecode` 查找 `deserialize` 或 `createEmpty` | [StandardShapeProvider](../plugins/builtin-shapes/StandardShapeProvider.ts) 支持 rect、circle、ellipse、line、text、g。[BoxShapeProvider](../plugins/shape-box/BoxShapeProvider.ts) 将 box 映射到 `g` 和 `data-kind="box"` | 创建 box 失败。读入带未知标记的 g 时按普通分组处理 | `error: unknown shape type: box (is the plugin loaded?)`。已启用 box 但必要部件残缺时拒读整份文件 |
 | [Command](../src/kernel/extension-points/Command.ts) · `registerCommand` | [CommandDispatcher.dispatch](../src/kernel/cli/CommandDispatcher.ts) 分词，调用 [CommandRegistry.get](../src/kernel/registries/CommandRegistry.ts)，按 `requiresDocument` 检查后调用 `execute(args, context)` | [BuiltinCommandsPlugin.activate](../plugins/builtin-commands/BuiltinCommandsPlugin.ts) 注册 19 条命令。[stats](../plugins/command-stats/index.ts) 需要文档，[dir](../plugins/command-dir/index.ts) 可直接使用 | `help` 随已注册命令变化，内置编辑操作仍可用 | `error: unknown command: stats` 或 `error: unknown command: dir`。未建文档调用已加载的 stats 返回 `error: no document. use 'init' or 'read' first` |
-| [TreeDecorator](../src/kernel/extension-points/TreeDecorator.ts) · `registerTreeDecorator` | [DocumentFormatter.tree / decoratedShapeLine](../src/kernel/application/DocumentFormatter.ts) 调用 [TreeDecoratorRegistry.decorateRoot / decorateShape](../src/kernel/registries/TreeDecoratorRegistry.ts)。[Editor.notify](../src/kernel/application/Editor.ts) 通过 `notify` 分发 `onDocumentEvent` | [测试中的 test-star 和 test-tag](../tests/microkernel.test.ts) 已验证注册顺序与事件。正式的两种标签尚未接入 | 无行尾标签、无额外空格。指定 ID 的 `tree` 从该形状开始 | 空名称报 `invalid tree decorator name`，同名报 `error: duplicate registration: decorators/<name>`。空白标签直接忽略，回调异常由分发器报告 |
+| [TreeDecorator](../src/kernel/extension-points/TreeDecorator.ts) · `registerTreeDecorator` | [DocumentFormatter.tree / decoratedShapeLine](../src/kernel/application/DocumentFormatter.ts) 调用 [TreeDecoratorRegistry.decorateRoot / decorateShape](../src/kernel/registries/TreeDecoratorRegistry.ts)。[Editor.notify](../src/kernel/application/Editor.ts) 通过 `notify` 分发 `onDocumentEvent` | [BoxTypeLabelDecorator](../plugins/tree-box-label/BoxTypeLabelDecorator.ts)（`box-type-label`，为 `box` 追加 `(box)`）与 [ModifiedStarDecorator](../plugins/tree-modified-star/ModifiedStarDecorator.ts)（`modified-star`，实例字段追踪未保存变更并追加 `*`），二者互不感知 | 无行尾标签、无额外空格，与 `final` 的 `tree` 输出逐字节一致。指定 ID 的 `tree` 从该形状开始 | 空名称报 `invalid tree decorator name`，同名报 `error: duplicate registration: decorators/<name>`。空白标签直接忽略，回调异常由分发器报告 |
 | [AttributeHandler](../src/kernel/extension-points/AttributeHandler.ts) · `registerAttributeHandler` | [SetOperation.execute](../src/kernel/application/operations/SetOperation.ts) → [AttributeHandlerRegistry.resolve](../src/kernel/registries/AttributeHandlerRegistry.ts) 调用 `handles(id, attr, context)`，命中后调用 `apply(id, attr, value, context)` | [box 入口](../plugins/shape-box/index.ts) 注册 [BoxAttributeHandler](../plugins/shape-box/BoxAttributeHandler.ts) 的 `box-fill` 与 `box-label`，分别修改矩形和文本 | 无处理器命中时走 `Shape.set` 的原属性规则 | 普通矩形设置 label 返回 `error: unknown attribute: label`。最高优先级并列报 `ambiguous attribute handler conflict`。命中后异常终止事务 |
 
 ### 一次修改如何进入历史
@@ -150,7 +150,7 @@ skinparam ranksep 38
 title Phase 2  /  SVG editor  ·  plugin architecture
 rectangle "src/main.ts\nCLI composition root" as main #D9EFED
 rectangle "src/assembly\nDefaultAssembly / ConfiguredAssembly\nConfigLoader / PluginPipeline" as assembly #D9EFED
-rectangle "plugins/*\nbuiltin-shapes / builtin-commands\nshape-box / command-stats / command-dir" as plugins #FFF0D8
+rectangle "plugins/*\nbuiltin-shapes / builtin-commands\nshape-box / command-stats / command-dir\ntree-box-label / tree-modified-star" as plugins #FFF0D8
 rectangle " " {
   rectangle "cli / application\nCommandDispatcher / Editor\noperations / DocumentFormatter" as app
   rectangle "infrastructure\nSvgCodec / LocalDocumentStore\nFsDirectoryAdapter" as infra
@@ -189,7 +189,7 @@ endlegend
 
 | 步骤 | A · 代码装配 | B · 配置装配 |
 |---|---|---|
-| 入口 | [main.ts](../src/main.ts) 将 stats、dir、box 交给 [DefaultAssembly](../src/assembly/DefaultAssembly.ts) | [createConfiguredAssembly](../src/assembly/ConfiguredAssembly.ts) 关闭自动内置项，交给 [ConfigLoader.load](../src/assembly/loader/ConfigLoader.ts) |
+| 入口 | [main.ts](../src/main.ts) 将 stats、dir、box、tree-box-label、tree-modified-star 交给 [DefaultAssembly](../src/assembly/DefaultAssembly.ts) | [createConfiguredAssembly](../src/assembly/ConfiguredAssembly.ts) 关闭自动内置项，交给 [ConfigLoader.load](../src/assembly/loader/ConfigLoader.ts) |
 | 清单 | 内置插件读取包清单，其余使用模块导出的 `name` 与 `contributes` | 从入口向上找到最近的 `package.json`。有效配置必须列出所需的完整集合 |
 | 激活 | `PluginPipeline.loadSync`，异步激活会失败 | `PluginPipeline.load` 依序等待激活，将 `options` 传给插件 |
 | 失败 | 记录插件错误，继续组装后续项 | 单个插件失败仍继续。配置文件整体无效时报告 `error: invalid plugin config` 并仅加载内置项。合法的空数组不会回退 |
@@ -224,15 +224,16 @@ endlegend
 
 ## 验收记录
 
-运行环境为 Node.js 24.22.3。`final` 是带注释的标签，标签对象为 `4885af5630f601c641ac76ae681ee65f2b07f254`，解引用提交为 `bd24180aa56d20f0e73aa640a532f4ac69c5d5af`。本次检查未移动标签。
+`final` 为冻结的带注释标签，标签对象为 `4885af5630f601c641ac76ae681ee65f2b07f254`，解引用提交为 `bd24180aa56d20f0e73aa640a532f4ac69c5d5af`，全程未被修改或移动。
 
 | 检查 | 本次结果 |
 |---|---|
-| 历史回归 | 独立导出 `final`，原 39 项测试通过。当前版本 `npm run check` 通过 72 项，`npm run build` 成功 |
-| 兼容性 | 相同工作目录和输入下，仅保留内置插件的配置与 `final` 比较，§6 和 `examples/flowchart.commands` 的 stdout、stderr 均逐字节一致 |
-| A/B 输出 | §6 基础会话、流程图、§6.1 box、stats/dir 四组均通过。§6 保留非法分组和保存后 undo 两个预期错误 |
-| box 内容 | 保存 8 个元素，两个 g 均保留 `data-kind="box"`。n2 颜色为 `#f5a623`，撤销后文本为“处理数据”。未接入标签时 tree 行尾没有 `(box)` |
-| 依赖隔离 | 检查加载器的导入和分支，实际使用 `import(url)`。dir 插件没有直接引用 fs。由 `415163c` 到本次核对点，内核和两个内置包均无差异 |
+| 历史回归 | 独立导出 `final`，原 39 项测试通过。当前完整版本 `npm run check` 通过 **75 项测试**，`npm run build` 与 `npm start` 均成功 |
+| 兼容性 | 相同工作目录和输入下，仅保留内置插件的配置（禁用所有 Phase 2 可选插件与树标签）与 `final` 比较，§6 基础会话和 `examples/flowchart.commands` 的 stdout、stderr 均逐字节一致 |
+| A/B 输出 | 启用全部 7 个插件（含双树标签）下，§6 基础会话、流程图、§6.1 `box`、`stats`/`dir` 四组方式 A 与方式 B 的 stdout、stderr 均逐字节一致 |
+| box 与树标签 | `box` 会话保存 8 个元素，两个 `g` 均保留 `data-kind="box"`；`n2` 颜色为 `#f5a623`，撤销后文本为“处理数据”；双标签并存时渲染为 `g#n1 (box) *` 与 `g#n2 (box) *`，`save` 后 `*` 清除 |
+| 依赖隔离 | 加载器无任何具体插件硬编码导入/分支；`plugins/command-dir` 无 `node:fs` 直接引用；自微内核冻结（`415163c`）至 `p2` 封板，内核与两个内置包 diff 始终为空 |
+| 自动化度量 | [scripts/generate-metrics.ts](../scripts/generate-metrics.ts) 直接从 git 历史计算 `final` → `p2` 文件清单、三类 LOC 与圈复杂度增量，输出至 [docs/metrics/report.md](../docs/metrics/report.md) 与 [report.json](../docs/metrics/report.json) |
 
 ### 复现会话
 
@@ -265,7 +266,8 @@ node --import tsx scripts/verify-dual-assembly.ts "$tmpdir/basic.commands"
 | 暂存、装配、测试 | `05b9540`、`fd9b2da`、`b9c88cb`，合并 `1423bf0` | 两个入口共享校验与回滚 |
 | box 方式 A / B | `3ae6032` / `65f5497` | 同一父提交分别改变 `src/main.ts` 或 `plugins.config.json`，两次排除新增包后差异均为空 |
 | stats / dir | `24d3ee3` / `6a7215a` | 分别排除新增包后差异均为空。两个命令的装配接线随 dir 一起提交 |
-| 树标签和度量 | 待合并 | 分别核对标签插件提交和自动生成结果 |
+| 树标签和度量 | PR #6（合并 `cf294d2`） | 排除 `tree-modified-star` 与 `tree-box-label` 后内核及既有插件差异为空；`scripts/generate-metrics.ts` 由 git 历史自动生成度量报告 |
+| 文档与收尾 | PR #5（合并 `47e3a67`）及 `p2` 封板 PR | 补齐四类扩展点清单、PlantUML 架构对比图、全量双装配验证、重跑最终度量并打 tag `p2` |
 
 ```sh
 git rev-parse final 'final^{commit}'
@@ -277,14 +279,17 @@ for pair in 3ae6032:shape-box 65f5497:shape-box 24d3ee3:command-stats 6a7215a:co
 done
 rg -n 'import|require|switch' src/assembly/loader
 rg -n "node:fs|from ['\"]fs['\"]" plugins/command-dir
+node --import tsx scripts/generate-metrics.ts
 ```
 
-最后一项预期没有匹配，`rg` 因而返回 1。新增插件时应再对其独立提交执行相同的排除检查。待两种树标签、ADR 003 和 `scripts/generate-metrics.ts` 合并后，重新检查禁用、单独启用与同时启用的输出，执行 `node --import tsx scripts/generate-metrics.ts` 更新 [度量目录](../docs/metrics/)。按最终提交复测和核对标签后，再由团队确认发布 `p2`。
+最后一项 `rg` 对 `plugins/command-dir` 预期无匹配（退出码 1）。执行 `node --import tsx scripts/generate-metrics.ts` 可在 [度量目录](../docs/metrics/) 完整复现三类代码行数拆分与 `final` → `p2` 圈复杂度增量。
 
 ## 关联材料
 
 - [ADR 001 · 处理器冲突与事务](adr/001-attribute-handler-contract.md) 解释默认优先级和失败回滚。
 - [ADR 002 · box 读回](adr/002-box-downgrade-policy.md) 区分已装插件时结构残缺与未安装时的普通分组回退。
+- [ADR 003 · 树标签 dirty 语义与拼接顺序](adr/003-dirty-semantics.md) 说明内容对比 dirty、祖先传播与多标签顺序。
 - [ADR 004 · 清单校验](adr/004-manifest-validation.md) 说明原子注册与既有插件保护。
+- [度量报告 · LOC 与圈复杂度增量](../docs/metrics/report.md)（原始 JSON 见 [report.json](../docs/metrics/report.json)）。
 - [Part 1 · VS Code 仓库](https://github.com/Wuyh11/lab2-vscode-svg) 的 A.3 详见该仓库 `doc/analysis.md`。宿主控制 Provider 回调。文件标记提供显示元数据，大纲将纯解析树适配为可导航符号。与 CLI 的完整文档解码不同，导航必须保留源码范围和无 ID 的原貌，能处理编辑中的残缺输入。
 - [AI 协作记录](ai-log.md) 区分自动复核和人工纠错。

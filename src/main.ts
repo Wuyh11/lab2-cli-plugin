@@ -8,6 +8,8 @@ const assembly = configIndex < 0
       (await import('../plugins/command-stats/index.js')).default,
       (await import('../plugins/command-dir/index.js')).default,
       (await import('../plugins/shape-box/index.js')).default,
+      (await import('../plugins/tree-box-label/index.js')).default,
+      (await import('../plugins/tree-modified-star/index.js')).default,
     ] })
   : process.argv[configIndex + 1]
     ? await createConfiguredAssembly(process.argv[configIndex + 1]!)

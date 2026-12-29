@@ -1,5 +1,9 @@
+import type { RecorderRef } from './ChangeRecorder.js';
+
 export abstract class Shape {
   private readonly attributes = new Map<string, string>();
+  private textBody?: string;
+  private recorderRef?: RecorderRef;
 
   protected constructor(private readonly identifier: string, internal = false) {
     if (!internal && (!identifier || /[\s#<>"'&=\x00-\x1f]/u.test(identifier))) {
@@ -18,8 +22,29 @@ export abstract class Shape {
   get children(): readonly Shape[] { return []; }
   get isContainer(): boolean { return false; }
 
+  /** Attach or detach the document recorder indirection for O(1) transaction journaling. */
+  bindRecorderRef(recorderRef?: RecorderRef): void {
+    this.recorderRef = recorderRef;
+  }
+
   protected initializeGeometry(): void {
     for (const key of this.geometry) this.attributes.set(key, '0');
+  }
+
+  protected initializeTextContent(initial = ''): void {
+    this.textBody = initial;
+  }
+
+  protected setTextContent(value: string): void {
+    this.validateText(value);
+    const prev = this.textBody ?? '';
+    this.textBody = value;
+    this.recorderRef?.current?.record({
+      kind: 'setText',
+      affectedIds: [this.identifier],
+      apply: () => { this.textBody = value; },
+      invert: () => { this.textBody = prev; },
+    });
   }
 
   getAttribute(key: string): string | undefined { return this.attributes.get(key); }
@@ -33,10 +58,10 @@ export abstract class Shape {
       if (['width', 'height', 'r', 'rx', 'ry', 'stroke-width'].includes(key) && number < 0) {
         throw new Error(`${key} must be non-negative`);
       }
-      this.attributes.set(key, String(number));
+      this.assignAttribute(key, String(number));
     } else if (['fill', 'stroke'].includes(key)) {
       this.validateText(value);
-      this.attributes.set(key, value);
+      this.assignAttribute(key, value);
     } else {
       throw new Error(`unknown attribute: ${key}`);
     }
@@ -48,7 +73,7 @@ export abstract class Shape {
       'opacity', 'fill-opacity', 'stroke-opacity', 'stroke-linecap', 'stroke-linejoin',
       'stroke-dasharray', 'visibility', 'display', 'data-kind'].includes(key)) {
       this.validateText(value);
-      this.attributes.set(key, value);
+      this.assignAttribute(key, value);
     } else this.set(key, value);
   }
 
@@ -66,14 +91,31 @@ export abstract class Shape {
   clone(): Shape {
     const copy = this.blank();
     for (const [key, value] of this.attributes) copy.attributes.set(key, value);
+    if (this.textBody !== undefined) copy.textBody = this.textBody;
     return copy;
   }
 
-  get textContent(): string | undefined { return undefined; }
+  get textContent(): string | undefined { return this.textBody; }
+
   protected validateText(value: string): void {
     if (/[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]/u.test(value)) {
       throw new Error('invalid XML character');
     }
+  }
+
+  private assignAttribute(key: string, next: string): void {
+    const hadKey = this.attributes.has(key);
+    const prev = this.attributes.get(key);
+    this.attributes.set(key, next);
+    this.recorderRef?.current?.record({
+      kind: 'setAttr',
+      affectedIds: [this.identifier],
+      apply: () => { this.attributes.set(key, next); },
+      invert: () => {
+        if (hadKey && prev !== undefined) this.attributes.set(key, prev);
+        else this.attributes.delete(key);
+      },
+    });
   }
 
   static number(value: string): number {

@@ -1,9 +1,10 @@
+import type { ReadOnlyDocumentView } from '../domain/ReadOnlyDocumentView.js';
 import { SvgDocument } from '../domain/SvgDocument.js';
 import type { CommandEditorFacade } from '../extension-points/Command.js';
 import type { DocumentEventType } from '../extension-points/TreeDecorator.js';
 import type { DocumentStore } from '../ports/DocumentStore.js';
 import { KernelRegistries } from '../registries/KernelRegistries.js';
-import { CommandHistory } from './CommandHistory.js';
+import { CommandHistory, type HistoryExecuteOptions, type HistoryStats } from './CommandHistory.js';
 import { DocumentFormatter } from './DocumentFormatter.js';
 import { AddToOperation } from './operations/AddToOperation.js';
 import { BackOperation } from './operations/BackOperation.js';
@@ -20,18 +21,22 @@ import { UngroupOperation } from './operations/UngroupOperation.js';
 export class Editor implements CommandEditorFacade {
   private document?: SvgDocument;
   private path?: string;
-  private readonly history = new CommandHistory();
+  private readonly history: CommandHistory;
   private readonly formatter: DocumentFormatter;
 
   constructor(
     private readonly store: DocumentStore,
     private readonly registries: KernelRegistries = new KernelRegistries(),
+    maxHistoryEntries = 500,
   ) {
+    this.history = new CommandHistory(maxHistoryEntries);
     this.formatter = new DocumentFormatter(this.registries.treeDecorators);
   }
 
   requireDocument(): void { this.currentDocument(); }
   getDocument(): SvgDocument { return this.currentDocument(); }
+  getReadOnlyDocument(): ReadOnlyDocumentView { return this.currentDocument(); }
+  get historyStats(): HistoryStats { return this.history.stats; }
 
   private currentDocument(): SvgDocument {
     if (!this.document) throw new Error("no document. use 'init' or 'read' first");
@@ -39,22 +44,20 @@ export class Editor implements CommandEditorFacade {
   }
 
   init(width = 800, height = 600): string {
-    const previous = this.document?.clone();
     const document = new SvgDocument(width, height);
     this.document = document;
     this.path = undefined;
-    this.history.barrier();
-    this.notify('init', document, previous);
+    const revisionId = this.history.barrier();
+    this.notify('init', document, revisionId, new Set(['']));
     return `canvas ${width}x${height} created`;
   }
 
   async read(path: string): Promise<string> {
-    const previous = this.document?.clone();
     const loaded = await this.store.read(path);
     this.document = loaded.document;
     this.path = path;
-    this.history.barrier();
-    this.notify('read', loaded.document, previous);
+    const revisionId = this.history.barrier();
+    this.notify('read', loaded.document, revisionId, new Set(['']));
     return [...loaded.warnings, `read ${path} (${loaded.document.size} elements)`].join('\n');
   }
 
@@ -64,8 +67,8 @@ export class Editor implements CommandEditorFacade {
     if (!target) throw new Error('no file path. use save <file.svg>');
     await this.store.write(target, document);
     this.path = target;
-    this.history.barrier();
-    this.notify('save', document, document);
+    const revisionId = this.history.barrier();
+    this.notify('save', document, revisionId, new Set());
     return `saved to ${target} (${document.size} elements)`;
   }
 
@@ -73,10 +76,9 @@ export class Editor implements CommandEditorFacade {
     const document = this.currentDocument();
     if (width === undefined && height === undefined) return `canvas ${document.width}x${document.height}`;
     if (width === undefined || height === undefined) throw new Error('usage: canvas [w h]');
-    const previous = document.clone();
     document.resize(width, height);
-    this.history.barrier();
-    this.notify('canvas', document, previous);
+    const revisionId = this.history.barrier();
+    this.notify('canvas', document, revisionId, new Set(['']));
     return `canvas resized to ${width}x${height}`;
   }
 
@@ -98,38 +100,41 @@ export class Editor implements CommandEditorFacade {
   front(id: string): string { return this.execute(new FrontOperation(id)); }
   back(id: string): string { return this.execute(new BackOperation(id)); }
 
-  execute(operation: EditOperation): string {
-    const previous = this.currentDocument().clone();
-    const result = this.history.execute(operation, this.currentDocument());
+  execute(operation: EditOperation, options?: HistoryExecuteOptions): string {
+    const result = this.history.execute(operation, this.currentDocument(), options);
     this.document = result.document;
-    this.notify('edit', result.document, previous);
+    this.notify('edit', result.document, result.revisionId, result.affectedIds);
     return result.message;
   }
 
   undo(): string {
-    const previous = this.currentDocument().clone();
-    const result = this.history.undo();
+    const result = this.history.undo(this.currentDocument());
     this.document = result.document;
-    this.notify('undo', result.document, previous);
+    this.notify('undo', result.document, result.revisionId, result.affectedIds);
     return result.message;
   }
 
   redo(): string {
-    const previous = this.currentDocument().clone();
-    const result = this.history.redo();
+    const result = this.history.redo(this.currentDocument());
     this.document = result.document;
-    this.notify('redo', result.document, previous);
+    this.notify('redo', result.document, result.revisionId, result.affectedIds);
     return result.message;
   }
 
   tree(id?: string): string { return this.formatter.tree(this.currentDocument(), id); }
   show(id: string): string { return this.formatter.show(this.currentDocument(), id); }
 
-  private notify(type: DocumentEventType, document: SvgDocument, previousDocument?: SvgDocument): void {
+  private notify(
+    type: DocumentEventType,
+    document: SvgDocument,
+    revisionId: number,
+    affectedIds: ReadonlySet<string>,
+  ): void {
     this.registries.treeDecorators.notify({
       type,
-      document: document.clone(),
-      previousDocument: previousDocument?.clone(),
+      document,
+      revisionId,
+      affectedIds,
     });
   }
 }

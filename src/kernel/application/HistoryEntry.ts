@@ -1,16 +1,30 @@
-import type { SvgDocument } from '../domain/SvgDocument.js';
-import type { EditOperation } from './operations/EditOperation.js';
+import type { PatchOp } from '../domain/PatchOp.js';
 
 export class HistoryEntry {
   constructor(
-    private readonly operation: EditOperation,
-    private readonly previous: SvgDocument,
-    private readonly following: SvgDocument,
-    private readonly result: string,
+    readonly commandName: string,
+    readonly ops: readonly PatchOp[],
+    readonly beforeRevisionId: number,
+    readonly afterRevisionId: number,
+    readonly message: string,
+    readonly coalesceKey?: string,
+    readonly timestamp = Date.now(),
   ) {}
 
-  before(): SvgDocument { return this.previous.clone(); }
-  after(): SvgDocument { return this.following.clone(); }
-  get message(): string { return this.result; }
-  get commandName(): string { return this.operation.constructor.name.replace(/(?:Command|Operation)$/, '').toLowerCase(); }
+  coalesce(
+    additionalOps: readonly PatchOp[],
+    afterRevisionId: number,
+    message: string,
+    timestamp: number,
+  ): HistoryEntry {
+    return new HistoryEntry(
+      this.commandName,
+      [...this.ops, ...additionalOps],
+      this.beforeRevisionId,
+      afterRevisionId,
+      message,
+      this.coalesceKey,
+      timestamp,
+    );
+  }
 }

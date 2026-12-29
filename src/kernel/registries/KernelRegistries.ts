@@ -11,10 +11,13 @@ export class KernelRegistries {
   readonly treeDecorators: TreeDecoratorRegistry;
   readonly attributeHandlers: AttributeHandlerRegistry;
 
-  constructor(attributeConflictPolicy: AttributeConflictPolicy = 'priority') {
+  constructor(
+    attributeConflictPolicy: AttributeConflictPolicy = 'priority',
+    maxDecoratorFailures = 3,
+  ) {
     this.shapes = new ShapeRegistry();
     this.commands = new CommandRegistry();
-    this.treeDecorators = new TreeDecoratorRegistry();
+    this.treeDecorators = new TreeDecoratorRegistry(maxDecoratorFailures);
     this.attributeHandlers = new AttributeHandlerRegistry(attributeConflictPolicy);
   }
 

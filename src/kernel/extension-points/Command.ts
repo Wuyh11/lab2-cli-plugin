@@ -1,3 +1,4 @@
+import type { ReadOnlyDocumentView } from '../domain/ReadOnlyDocumentView.js';
 import type { SvgDocument } from '../domain/SvgDocument.js';
 import type { DirectoryReader } from '../ports/DirectoryReader.js';
 
@@ -12,6 +13,7 @@ export interface CommandArguments {
 
 export interface CommandEditorFacade {
   getDocument(): SvgDocument;
+  getReadOnlyDocument(): ReadOnlyDocumentView;
   init(width?: number, height?: number): string;
   read(path: string): Promise<string>;
   save(path?: string): Promise<string>;

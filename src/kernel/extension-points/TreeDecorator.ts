@@ -7,6 +7,10 @@ export interface DocumentEvent {
   readonly type: DocumentEventType;
   readonly document: SvgDocument;
   readonly previousDocument?: SvgDocument;
+  /** Monotonic content revision identifier (restored accurately on undo/redo for O(1) clean checks). */
+  readonly revisionId?: number;
+  /** Incremental set of shape IDs (including ancestors and '' for root) touched by this transition. */
+  readonly affectedIds?: ReadonlySet<string>;
 }
 
 export interface TreeDecorationContext {
